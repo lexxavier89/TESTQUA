@@ -47,8 +47,8 @@ reports/*.xml
 # Screenshots
 screenshots/*.png
 
-# Keep documentation folder structure
-!documentation/
+# Keep failure screenshots separate
+!screenshots/failures/
 
 # OS
 .DS_Store

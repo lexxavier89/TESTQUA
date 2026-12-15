@@ -50,11 +50,15 @@ def pytest_runtest_makereport(item, call):
             timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
             screenshot_name = f"screenshots/{item.name}_{timestamp}.png"
             driver.save_screenshot(screenshot_name)
+            
             if report.failed:
+                os.makedirs("screenshots/failures", exist_ok=True)
+                failure_screenshot = f"screenshots/failures/{item.name}_{timestamp}.png"
+                driver.save_screenshot(failure_screenshot)
                 from pytest_html import extras
-                html = f'<div><img src="../{screenshot_name}" alt="screenshot" style="width:300px;height:200px;" onclick="window.open(this.src)" align="right"/></div>'
+                html = f'<div><img src="../{failure_screenshot}" alt="screenshot" style="width:300px;height:200px;" onclick="window.open(this.src)" align="right"/></div>'
                 extra.append(extras.html(html))
-                print(f"\nScreenshot saved: {screenshot_name}")
+                print(f"\nFailure screenshot saved: {failure_screenshot}")
     report.extra = extra
 def pytest_configure(config):
     os.makedirs("reports", exist_ok=True)
